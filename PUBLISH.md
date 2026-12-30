@@ -1,4 +1,4 @@
-# Publish zepa-sdk 0.2.0 to crates.io
+# Publish zepa-sdk 0.3.0 to crates.io
 
 Owner-gated (Smith): crates.io account + API token. Nothing here is
 published yet; first publish permanently claims the `zepa-sdk` name.
@@ -13,5 +13,5 @@ published yet; first publish permanently claims the `zepa-sdk` name.
    (fmt/clippy/test).
 5. Run Actions → "Publish to crates.io" (workflow_dispatch), or locally
    `cargo publish --dry-run` then `cargo publish`.
-6. Verify https://crates.io/crates/zepa-sdk shows 0.2.0, docs.rs builds,
-   then delete/rotate the token if desired and tag `v0.2.0`.
+6. Verify https://crates.io/crates/zepa-sdk shows 0.3.0, docs.rs builds,
+   then delete/rotate the token if desired and tag `v0.3.0`.

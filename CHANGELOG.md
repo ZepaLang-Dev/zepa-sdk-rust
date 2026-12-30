@@ -1,3 +1,8 @@
+## 0.3.0
+
+- Requires/downloads Zepa v2.14.0 (Linux + Windows; macOS pending).
+- New CLI surface: pkg search/info/outdated/update/doctor, web, db, new.
+
 # Changelog
 
 ## 0.2.0
