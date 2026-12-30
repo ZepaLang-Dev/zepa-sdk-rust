@@ -1,0 +1,28 @@
+name: fmt-fix
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/fmt-fix.yml"]
+permissions:
+  contents: write
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format and commit
+        run: |
+          set -euo pipefail
+          cargo fmt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "cargo fmt (CI format check)"; git push; fi
+      - name: Clippy and test
+        run: |
+          cargo clippy -- -D warnings
+          cargo test
