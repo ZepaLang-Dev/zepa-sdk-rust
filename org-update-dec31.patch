@@ -1,0 +1,62 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 091326e..410b3ea 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,6 +1,6 @@
+ # Changelog
+ 
+-## 0.3.0 — Unreleased (pending publish, as of 2026-12-31)
++## 0.3.0 — 2026-12-31 (published on crates.io)
+ 
+ - Requires/downloads Zepa v2.14.0 (Linux + Windows; macOS pending).
+ - New CLI surface: pkg search/info/outdated/update/doctor, web, db, new.
+diff --git a/PUBLISH.md b/PUBLISH.md
+index 3929bd8..e262c96 100644
+--- a/PUBLISH.md
++++ b/PUBLISH.md
+@@ -1,8 +1,7 @@
+ # Publish zepa-sdk 0.3.0 to crates.io
+ 
+-Owner-gated (Smith): crates.io account + API token. 0.2.0 is already
+-published on crates.io (the `zepa-sdk` name is claimed); this publishes
+-0.3.0 from repo main. Steps 1–3 are already done if the account/token
++Owner-gated (Smith) for future releases: crates.io account + API token. 0.3.0 was published on crates.io on 2026-12-31 from repo main
++(the `zepa-sdk` name was claimed at 0.2.0). Steps 1–3 are already done if the account/token
+ from the 0.2.0 publish still exist — verify, don't recreate blindly.
+ 
+ 1. Smith: sign in at https://crates.io with GitHub, verify email.
+diff --git a/README.md b/README.md
+index 6a4fe6e..e65dd6c 100644
+--- a/README.md
++++ b/README.md
+@@ -4,8 +4,8 @@ Zero-dependency Rust SDK for the
+ [Zepa](https://zepalang-dev.github.io/Zepa-Docs/) programming language:
+ CLI client with structured JSON diagnostics + AI-agent tool SDK.
+ 
+-Status: repo main is v0.3.0, pending publish — crates.io latest is
+-0.2.0 (see Install). Requires a `zepa` binary on PATH —
++Status: v0.3.0 published on crates.io (2026-12-31); repo main
++matches (see Install). Requires a `zepa` binary on PATH —
+ [Zepa v2.14.0](https://github.com/hidecard/zepa/releases/tag/v2.14.0)
+ release assets are published. The shipped CLI is the Rust reference
+ (`self_hosted=false`); post-rename B4 evidence is still being re-earned,
+@@ -20,15 +20,15 @@ sha2 feature is a later owner decision.
+ 
+ ## Install
+ 
+-Published on crates.io today (0.2.0):
++Published on crates.io (0.3.0, since 2026-12-31):
+ 
+ ```toml
+ [dependencies]
+-zepa-sdk = "0.2"
++zepa-sdk = "0.3"
+ ```
+ 
+-Repo main is 0.3.0, pending publish; once it lands, use
+-`zepa-sdk = "0.3"` (the `"0.2"` requirement above stays on 0.2.x).
++Earlier 0.2.x stays available for existing users; new projects
++should use `"0.3"`.
+ 
+ ## CLI client
+ 
