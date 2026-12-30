@@ -1,8 +1,7 @@
 # Publish zepa-sdk 0.3.0 to crates.io
 
-Owner-gated (Smith): crates.io account + API token. 0.2.0 is already
-published on crates.io (the `zepa-sdk` name is claimed); this publishes
-0.3.0 from repo main. Steps 1–3 are already done if the account/token
+Owner-gated (Smith) for future releases: crates.io account + API token. 0.3.0 was published on crates.io on 2026-12-31 from repo main
+(the `zepa-sdk` name was claimed at 0.2.0). Steps 1–3 are already done if the account/token
 from the 0.2.0 publish still exist — verify, don't recreate blindly.
 
 1. Smith: sign in at https://crates.io with GitHub, verify email.

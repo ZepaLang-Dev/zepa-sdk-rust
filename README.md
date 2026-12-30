@@ -4,8 +4,8 @@ Zero-dependency Rust SDK for the
 [Zepa](https://zepalang-dev.github.io/Zepa-Docs/) programming language:
 CLI client with structured JSON diagnostics + AI-agent tool SDK.
 
-Status: repo main is v0.3.0, pending publish — crates.io latest is
-0.2.0 (see Install). Requires a `zepa` binary on PATH —
+Status: v0.3.0 published on crates.io (2026-12-31); repo main
+matches (see Install). Requires a `zepa` binary on PATH —
 [Zepa v2.14.0](https://github.com/hidecard/zepa/releases/tag/v2.14.0)
 release assets are published. The shipped CLI is the Rust reference
 (`self_hosted=false`); post-rename B4 evidence is still being re-earned,
@@ -20,15 +20,15 @@ sha2 feature is a later owner decision.
 
 ## Install
 
-Published on crates.io today (0.2.0):
+Published on crates.io (0.3.0, since 2026-12-31):
 
 ```toml
 [dependencies]
-zepa-sdk = "0.2"
+zepa-sdk = "0.3"
 ```
 
-Repo main is 0.3.0, pending publish; once it lands, use
-`zepa-sdk = "0.3"` (the `"0.2"` requirement above stays on 0.2.x).
+Earlier 0.2.x stays available for existing users; new projects
+should use `"0.3"`.
 
 ## CLI client
 

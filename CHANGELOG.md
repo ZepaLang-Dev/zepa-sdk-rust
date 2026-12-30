@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 — Unreleased (pending publish, as of 2026-12-31)
+## 0.3.0 — 2026-12-31 (published on crates.io)
 
 - Requires/downloads Zepa v2.14.0 (Linux + Windows; macOS pending).
 - New CLI surface: pkg search/info/outdated/update/doctor, web, db, new.
