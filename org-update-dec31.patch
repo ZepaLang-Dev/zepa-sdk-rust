@@ -1,0 +1,83 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e2f8259..091326e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,10 +1,10 @@
+-## 0.3.0
++# Changelog
++
++## 0.3.0 — Unreleased (pending publish, as of 2026-12-31)
+ 
+ - Requires/downloads Zepa v2.14.0 (Linux + Windows; macOS pending).
+ - New CLI surface: pkg search/info/outdated/update/doctor, web, db, new.
+ 
+-# Changelog
+-
+ ## 0.2.0
+ - Renamed Zap → Zepa (`zepa-sdk`, `zepa` binary); publish-ready for crates.io.
+ - Initial Rust SDK scaffold: CLI client + AI-agent ToolRegistry (zero-dep; see README scaffold limits).
+diff --git a/PUBLISH.md b/PUBLISH.md
+index 8bf7b9b..3929bd8 100644
+--- a/PUBLISH.md
++++ b/PUBLISH.md
+@@ -1,7 +1,9 @@
+ # Publish zepa-sdk 0.3.0 to crates.io
+ 
+-Owner-gated (Smith): crates.io account + API token. Nothing here is
+-published yet; first publish permanently claims the `zepa-sdk` name.
++Owner-gated (Smith): crates.io account + API token. 0.2.0 is already
++published on crates.io (the `zepa-sdk` name is claimed); this publishes
++0.3.0 from repo main. Steps 1–3 are already done if the account/token
++from the 0.2.0 publish still exist — verify, don't recreate blindly.
+ 
+ 1. Smith: sign in at https://crates.io with GitHub, verify email.
+ 2. Smith: Account Settings → API Tokens → New Token, scope
+@@ -9,8 +11,8 @@ published yet; first publish permanently claims the `zepa-sdk` name.
+    Never paste the token in chat.
+ 3. Add it as GitHub Actions secret `CARGO_REGISTRY_TOKEN` in
+    `ZepaLang-Dev/zepa-sdk-rust` (Settings → Secrets → Actions).
+-4. Upload this tree to that repo main (Browser web UI), CI green
+-   (fmt/clippy/test).
++4. Repo main already carries 0.3.0; push any pending doc fixes via
++   Browser web UI and confirm CI green (fmt/clippy/test).
+ 5. Run Actions → "Publish to crates.io" (workflow_dispatch), or locally
+    `cargo publish --dry-run` then `cargo publish`.
+ 6. Verify https://crates.io/crates/zepa-sdk shows 0.3.0, docs.rs builds,
+diff --git a/README.md b/README.md
+index e460786..6a4fe6e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,11 @@
+ # zepa-sdk — Rust SDK for Zepa
+ 
+ Zero-dependency Rust SDK for the
+-[Zepa](https://github.com/ZepaLang-Dev/Zepa-Docs) programming language:
++[Zepa](https://zepalang-dev.github.io/Zepa-Docs/) programming language:
+ CLI client with structured JSON diagnostics + AI-agent tool SDK.
+ 
+-Status: v0.3.0, publish-ready for crates.io (published on crates.io; account/token is owner-gated). Requires a `zepa` binary on PATH —
++Status: repo main is v0.3.0, pending publish — crates.io latest is
++0.2.0 (see Install). Requires a `zepa` binary on PATH —
+ [Zepa v2.14.0](https://github.com/hidecard/zepa/releases/tag/v2.14.0)
+ release assets are published. The shipped CLI is the Rust reference
+ (`self_hosted=false`); post-rename B4 evidence is still being re-earned,
+@@ -17,13 +18,18 @@ diagnostic's fields without a JSON crate; agent inputs are
+ string-valued and audit hashes are FNV-1a hex, not SHA-256. A serde +
+ sha2 feature is a later owner decision.
+ 
+-## Install (after publish)
++## Install
++
++Published on crates.io today (0.2.0):
+ 
+ ```toml
+ [dependencies]
+ zepa-sdk = "0.2"
+ ```
+ 
++Repo main is 0.3.0, pending publish; once it lands, use
++`zepa-sdk = "0.3"` (the `"0.2"` requirement above stays on 0.2.x).
++
+ ## CLI client
+ 
+ ```rust
