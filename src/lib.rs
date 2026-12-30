@@ -306,14 +306,34 @@ impl Client {
     pub fn clean(&self, path: &str) -> Result<RawResult, CliError> {
         self.run_raw(&["clean", path])
     }
-    pub fn pkg_search(&self, q: &str) -> Result<RawResult, CliError> { self.run_raw(&["pkg", "search", q]) }
-    pub fn pkg_info(&self, name: &str) -> Result<RawResult, CliError> { self.run_raw(&["pkg", "info", name]) }
-    pub fn pkg_outdated(&self, path: &str) -> Result<RawResult, CliError> { self.run_raw(&["pkg", "outdated", path]) }
-    pub fn pkg_update(&self, path: &str) -> Result<RawResult, CliError> { self.run_raw(&["pkg", "update", path]) }
-    pub fn pkg_doctor(&self, path: &str) -> Result<RawResult, CliError> { self.run_raw(&["pkg", "doctor", path]) }
-    pub fn web(&self, args: &[&str]) -> Result<RawResult, CliError> { let mut a = vec!["web"]; a.extend_from_slice(args); self.run_raw(&a) }
-    pub fn db(&self, args: &[&str]) -> Result<RawResult, CliError> { let mut a = vec!["db"]; a.extend_from_slice(args); self.run_raw(&a) }
-    pub fn new_project(&self, name: &str) -> Result<RawResult, CliError> { self.run_raw(&["new", name]) }
+    pub fn pkg_search(&self, q: &str) -> Result<RawResult, CliError> {
+        self.run_raw(&["pkg", "search", q])
+    }
+    pub fn pkg_info(&self, name: &str) -> Result<RawResult, CliError> {
+        self.run_raw(&["pkg", "info", name])
+    }
+    pub fn pkg_outdated(&self, path: &str) -> Result<RawResult, CliError> {
+        self.run_raw(&["pkg", "outdated", path])
+    }
+    pub fn pkg_update(&self, path: &str) -> Result<RawResult, CliError> {
+        self.run_raw(&["pkg", "update", path])
+    }
+    pub fn pkg_doctor(&self, path: &str) -> Result<RawResult, CliError> {
+        self.run_raw(&["pkg", "doctor", path])
+    }
+    pub fn web(&self, args: &[&str]) -> Result<RawResult, CliError> {
+        let mut a = vec!["web"];
+        a.extend_from_slice(args);
+        self.run_raw(&a)
+    }
+    pub fn db(&self, args: &[&str]) -> Result<RawResult, CliError> {
+        let mut a = vec!["db"];
+        a.extend_from_slice(args);
+        self.run_raw(&a)
+    }
+    pub fn new_project(&self, name: &str) -> Result<RawResult, CliError> {
+        self.run_raw(&["new", name])
+    }
     pub fn version(&self) -> Result<String, CliError> {
         let r = self.run_raw(&["--version"])?;
         if r.code != 0 {
